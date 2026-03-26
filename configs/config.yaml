@@ -1,0 +1,37 @@
+paths:
+  model_cache_dir: ./cache/models
+  dataset_cache_dir: ./cache/datasets
+
+model:
+  candidate_model_ids:
+    - meta-llama/Llama-2-7b-hf
+    - openlm-research/open_llama_7b
+  device_map: auto
+  torch_dtype: bfloat16
+  trust_remote_code: true
+  allow_download: true
+  local_files_only: true
+  low_cpu_mem_usage: true
+  attn_implementation: null
+
+dataset:
+  name: json
+  subset: null
+  split: train[:1000]
+  local_jsonl_path: ./cache/datasets/openwebtext/openwebtext_local.jsonl
+  text_column: text
+  sample_start_index: 0
+  max_length: 2048
+  streaming: false
+
+inference:
+  prompt: null
+  max_new_tokens: 128
+  do_sample: false
+  temperature: 0.8
+  top_p: 0.95
+
+runtime:
+  offline: false
+  seed: 42
+  log_level: INFO
